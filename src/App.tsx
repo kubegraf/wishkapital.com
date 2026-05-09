@@ -1,29 +1,25 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import ProductStory from "./components/ProductStory";
-import Features from "./components/Features";
-import HowItWorks from "./components/HowItWorks";
-import SocialProof from "./components/SocialProof";
-import UseCases from "./components/UseCases";
-import Pricing from "./components/Pricing";
-import FinalCTA from "./components/FinalCTA";
-import Footer from "./components/Footer";
+import TopBar from "./components/TopBar";
+import DashboardHero from "./components/DashboardHero";
+import GoalStories from "./components/GoalStories";
+import AutoInvest from "./components/AutoInvest";
+import AdvisorRail from "./components/AdvisorRail";
+import FeeTable from "./components/FeeTable";
+import OpenAccount from "./components/OpenAccount";
+import LegalLayer from "./components/LegalLayer";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-bg text-ink overflow-x-clip">
-      <Navbar />
+    <div className="min-h-screen paper-grain text-ink">
+      <TopBar />
       <main>
-        <Hero />
-        <ProductStory />
-        <Features />
-        <HowItWorks />
-        <SocialProof />
-        <UseCases />
-        <Pricing />
-        <FinalCTA />
+        <DashboardHero />
+        <GoalStories />
+        <AutoInvest />
+        <AdvisorRail />
+        <FeeTable />
+        <OpenAccount />
       </main>
-      <Footer />
+      <LegalLayer />
     </div>
   );
 }

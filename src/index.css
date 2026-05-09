@@ -1,82 +1,60 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #07140e;
-  --color-bg-soft: #0c1d15;
-  --color-bg-elev: #11281d;
-  --color-surface: rgba(255, 255, 255, 0.03);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-bg: #f4f1e8;
+  --color-bg-2: #ebe5d2;
+  --color-card: #ffffff;
+  --color-card-2: #faf6e9;
+  --color-card-shadow: rgba(20, 30, 22, 0.06);
+  --color-rule: rgba(20, 30, 22, 0.10);
+  --color-rule-strong: rgba(20, 30, 22, 0.20);
 
-  --color-ink: #f5f5f7;
-  --color-ink-muted: #a8a8b3;
-  --color-ink-dim: #6e6e7a;
+  --color-ink: #142e1a;
+  --color-ink-muted: #4d5d4f;
+  --color-ink-dim: #7d8b7d;
 
-  --color-brand: #10b981;
-  --color-brand-bright: #34d399;
-  --color-brand-soft: rgba(16, 185, 129, 0.14);
-  --color-brand-glow: rgba(16, 185, 129, 0.4);
+  --color-emerald: #10b981;
+  --color-emerald-2: #34d399;
+  --color-forest: #064e3b;
+  --color-forest-2: #047857;
+  --color-gold: #d4a426;
+  --color-gold-2: #f0c75c;
+  --color-rust: #b45a2c;
+  --color-cream: #f4f1e8;
 
-  --color-accent: #fbbf24;
-  --color-accent-soft: rgba(251, 191, 36, 0.14);
-  --color-accent-glow: rgba(251, 191, 36, 0.4);
-
-  --font-display: "Inter", "Manrope", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, ui-serif, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
 }
 
-html {
-  background: var(--color-bg);
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
-}
+html { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
 
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-ink);
-}
-
-::selection {
-  background: var(--color-brand);
-  color: #fff;
-}
+::selection { background: var(--color-emerald); color: white; }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .ring-fill { stroke-dasharray: var(--ring-target) !important; stroke-dashoffset: 0 !important; }
 }
 
-/* subtle ambient grain */
-.grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-size: 200px 200px;
+@keyframes ring-fill-anim {
+  from { stroke-dashoffset: var(--ring-circ); }
+  to { stroke-dashoffset: var(--ring-offset); }
 }
+.ring-fill { animation: ring-fill-anim 1.6s ease-out both; }
 
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; }
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(20px, -16px); }
-}
+@keyframes spark-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.spark-grow { transform-origin: bottom; animation: spark-grow 1s ease-out both; }
 
 @keyframes drift {
-  0%, 100% { transform: translateX(0) scale(1); }
-  50% { transform: translateX(40px) scale(1.05); }
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(20px,-10px); }
 }
+.drift { animation: drift 16s ease-in-out infinite; }
 
-.animate-pulse-soft { animation: pulse-soft 2.6s ease-in-out infinite; }
-.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
-.animate-drift { animation: drift 18s ease-in-out infinite; }
+.paper-grain {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(212,164,38,0.05), transparent 35%),
+    radial-gradient(circle at 82% 75%, rgba(16,185,129,0.04), transparent 35%);
+}
